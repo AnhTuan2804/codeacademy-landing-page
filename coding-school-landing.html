@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Học Lập Trình Từ Cơ Bản Đến Nâng Cao | CodeAcademy Vietnam</title>
+    <meta name="description" content="Trung tâm dạy lập trình uy tín với đội ngũ giảng viên 10+ năm kinh nghiệm. Khóa học Python, JavaScript, Web Development cho người mới bắt đầu. Cam kết đầu ra.">
+    <meta name="keywords" content="học lập trình, khóa học lập trình, dạy code, học web, python, javascript">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo::before {
+            content: "</>";
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid white;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #2c3e50;
+            font-weight: 800;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* Courses Section */
+        .courses {
+            padding: 80px 0;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .course-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+        
+        .course-content {
+            padding: 25px;
+        }
+        
+        .course-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .course-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .course-duration {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .course-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .author-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Registration Form Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-message.active {
+            display: block;
+        }
+        
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+        
+        /* ============================================
+           CHAT BUBBLES - Zalo & Messenger
+           ============================================ */
+        
+        .chat-bubbles {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        
+        .chat-bubble {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            position: relative;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            }
+        }
+        
+        .chat-bubble:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            animation: none;
+        }
+        
+        .chat-bubble.messenger {
+            background: linear-gradient(135deg, #00B2FF 0%, #006AFF 100%);
+        }
+        
+        .chat-bubble.zalo {
+            background: linear-gradient(135deg, #0068FF 0%, #0180F7 100%);
+        }
+        
+        .chat-bubble svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+        
+        /* Tooltip khi hover */
+        .chat-bubble::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 70px;
+            background: #333;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .chat-bubble::after {
+            content: '';
+            position: absolute;
+            right: 60px;
+            border: 6px solid transparent;
+            border-left-color: #333;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        .chat-bubble:hover::before,
+        .chat-bubble:hover::after {
+            opacity: 1;
+        }
+        
+        /* Badge thông báo "Mới" */
+        .chat-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 10px;
+            border: 2px solid white;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chat-bubbles {
+                bottom: 20px;
+                right: 20px;
+                gap: 12px;
+            }
+            
+            .chat-bubble {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .chat-bubble svg {
+                width: 28px;
+                height: 28px;
+            }
+            
+            /* Ẩn tooltip trên mobile */
+            .chat-bubble::before,
+            .chat-bubble::after {
+                display: none;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">CodeAcademy</div>
+            <ul class="nav-links">
+                <li><a href="#courses">Khóa Học</a></li>
+                <li><a href="#features">Ưu Điểm</a></li>
+                <li><a href="#testimonials">Học Viên</a></li>
+                <li><a href="#contact">Liên Hệ</a></li>
+            </ul>
+            <a href="#" class="cta-button" onclick="openModal(event)">Đăng Ký Ngay</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Học Lập Trình Từ Con Số 0<br>Đến Chuyên Gia</h1>
+            <p>Khóa học lập trình thực chiến với đội ngũ giảng viên 10+ năm kinh nghiệm.<br>Cam kết đầu ra, hỗ trợ việc làm.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary" onclick="openModal(event)">Đăng Ký Học Thử Miễn Phí</a>
+                <a href="#courses" class="btn-secondary">Xem Khóa Học</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Tại Sao Chọn CodeAcademy?</h2>
+            <div class="features-grid" id="featuresContainer"></div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <h2 class="section-title">Khóa Học Nổi Bật</h2>
+            <div class="courses-grid" id="coursesContainer"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Học Viên Nói Gì Về Chúng Tôi</h2>
+            <div class="testimonials-grid" id="testimonialsContainer"></div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            
+            <div id="formContainer">
+                <h2 style="margin-bottom: 30px; color: #2c3e50;">Đăng Ký Khóa Học</h2>
+                <form id="registrationForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="fullName">Họ và tên *</label>
+                        <input type="text" id="fullName" required placeholder="Nguyễn Văn A">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" required placeholder="email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại *</label>
+                        <input type="tel" id="phone" required placeholder="0901234567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="course">Khóa học quan tâm *</label>
+                        <select id="course" required>
+                            <option value="">-- Chọn khóa học --</option>
+                            <option value="python-basic">Python Từ Cơ Bản</option>
+                            <option value="web-fullstack">Web Development Full Stack</option>
+                            <option value="mobile-app">Mobile App Development</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Lời nhắn (tùy chọn)</label>
+                        <textarea id="message" placeholder="Tôi muốn biết thêm về..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">Gửi Đăng Ký</button>
+                </form>
+            </div>
+            
+            <div id="successMessage" class="success-message">
+                <div class="success-icon">✅</div>
+                <h2 style="color: #2c3e50; margin-bottom: 15px;">Đăng Ký Thành Công!</h2>
+                <p style="color: #666; margin-bottom: 20px;">Cảm ơn bạn đã đăng ký. Chúng tôi sẽ liên hệ với bạn trong vòng 24h.</p>
+                <button onclick="closeModal()" class="submit-btn">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Bubbles - Zalo & Messenger -->
+    <div class="chat-bubbles">
+        <!-- Messenger Chat -->
+        <a href="https://m.me/YOUR_PAGE_ID" target="_blank" class="chat-bubble messenger" data-tooltip="Chat qua Messenger">
+            <svg viewBox="0 0 24 24">
+                <path d="M12,2C6.5,2,2,6.14,2,11.25C2,14.13,3.42,16.7,5.65,18.44V22.5L9.37,20.35C10.23,20.61,11.1,20.75,12,20.75C17.5,20.75,22,16.61,22,11.5C22,6.39,17.5,2.25,12,2.25M13.03,14.41L10.15,11.41L4.4,14.41L10.55,7.84L13.43,10.84L19.1,7.84L13.03,14.41Z"/>
+            </svg>
+            <span class="chat-badge">Mới</span>
+        </a>
+        
+        <!-- Zalo Chat -->
+        <a href="https://zalo.me/YOUR_ZALO_ID" target="_blank" class="chat-bubble zalo" data-tooltip="Chat qua Zalo">
+            <svg viewBox="0 0 24 24">
+                <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11.5,7V12.5L15.97,15.74L16.97,14.26L13.25,11.5V7H11.5Z" transform="translate(0, 0)"/>
+                <text x="12" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="white">Z</text>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CodeAcademy Vietnam</h3>
+                    <p>Trung tâm đào tạo lập trình uy tín, chất lượng cao với hơn 5000+ học viên thành công</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Khóa Học</h3>
+                    <ul>
+                        <li><a href="#courses">Python Development</a></li>
+                        <li><a href="#courses">Web Development</a></li>
+                        <li><a href="#courses">Mobile App</a></li>
+                        <li><a href="#courses">Data Science</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Về Chúng Tôi</h3>
+                    <ul>
+                        <li><a href="#features">Ưu điểm</a></li>
+                        <li><a href="#testimonials">Học viên</a></li>
+                        <li><a href="#">Giảng viên</a></li>
+                        <li><a href="#">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên Hệ</h3>
+                    <ul>
+                        <li>📍 123 Đường Lê Lợi, Q1, TP.HCM</li>
+                        <li>📞 0123 456 789</li>
+                        <li>✉️ contact@codeacademy.vn</li>
+                        <li>🕐 T2-T7: 8h - 20h</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CodeAcademy Vietnam. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // DATA LAYER - Dễ dàng chuyển sang API/Database
+        // ============================================
+        
+        const DATA = {
+            features: [
+                {
+                    id: 'f1',
+                    icon: '👨‍🏫',
+                    title: 'Giảng Viên Chuyên Nghiệp',
+                    description: 'Đội ngũ giảng viên 10+ năm kinh nghiệm làm việc tại các công ty công nghệ hàng đầu'
+                },
+                {
+                    id: 'f2',
+                    icon: '💻',
+                    title: 'Học Thực Hành 80%',
+                    description: 'Tập trung vào thực hành với các dự án thực tế, không chỉ lý thuyết suông'
+                },
+                {
+                    id: 'f3',
+                    icon: '🎯',
+                    title: 'Cam Kết Đầu Ra',
+                    description: 'Cam kết học lại miễn phí nếu chưa đạt yêu cầu, hỗ trợ tìm việc sau khóa học'
+                },
+                {
+                    id: 'f4',
+                    icon: '👥',
+                    title: 'Lớp Học Nhỏ',
+                    description: 'Tối đa 15 học viên/lớp để giảng viên có thể hỗ trợ tốt nhất cho từng cá nhân'
+                },
+                {
+                    id: 'f5',
+                    icon: '📚',
+                    title: 'Tài Liệu Độc Quyền',
+                    description: 'Tài liệu học tập được biên soạn riêng, cập nhật liên tục theo xu hướng mới'
+                },
+                {
+                    id: 'f6',
+                    icon: '🤝',
+                    title: 'Hỗ Trợ Trọn Đời',
+                    description: 'Cộng đồng học viên 5000+ người, hỗ trợ học tập và nghề nghiệp suốt đời'
+                }
+            ],
+            
+            courses: [
+                {
+                    id: 'python-basic',
+                    icon: '🐍',
+                    title: 'Python Từ Cơ Bản',
+                    description: 'Học Python từ con số 0, xây dựng ứng dụng web, phân tích dữ liệu và tự động hóa công việc',
+                    duration: '3 tháng',
+                    price: 4500000,
+                    level: 'Cơ bản',
+                    students: 450
+                },
+                {
+                    id: 'web-fullstack',
+                    icon: '🌐',
+                    title: 'Web Development Full Stack',
+                    description: 'HTML, CSS, JavaScript, React, Node.js - Trở thành Full Stack Developer chuyên nghiệp',
+                    duration: '6 tháng',
+                    price: 8900000,
+                    level: 'Trung cấp',
+                    students: 320
+                },
+                {
+                    id: 'mobile-app',
+                    icon: '📱',
+                    title: 'Mobile App Development',
+                    description: 'Phát triển ứng dụng di động với React Native, xuất bản lên App Store và Google Play',
+                    duration: '4 tháng',
+                    price: 6500000,
+                    level: 'Trung cấp',
+                    students: 280
+                }
+            ],
+            
+            testimonials: [
+                {
+                    id: 't1',
+                    name: 'Nguyễn Minh',
+                    avatar: 'NM',
+                    occupation: 'Chủ doanh nghiệp',
+                    content: 'Từ một người không biết gì về code, sau 3 tháng học tại CodeAcademy tôi đã có thể tự làm website cho công ty mình. Giảng viên nhiệt tình, dễ hiểu!',
+                    rating: 5
+                },
+                {
+                    id: 't2',
+                    name: 'Trần Hương',
+                    avatar: 'TH',
+                    occupation: 'Junior Developer tại FPT',
+                    content: 'Chương trình học rất thực tế, sau khóa học tôi được nhận vào công ty với vị trí Junior Developer. Cảm ơn CodeAcademy đã giúp tôi chuyển nghề thành công!',
+                    rating: 5
+                },
+                {
+                    id: 't3',
+                    name: 'Lê Khang',
+                    avatar: 'LK',
+                    occupation: 'Sinh viên năm 3',
+                    content: 'Lớp học nhỏ nên được thầy chú ý nhiều hơn. Mỗi khi gặp vấn đề đều được support nhiệt tình. Môi trường học tập rất tốt, mọi người thân thiện!',
+                    rating: 5
+                }
+            ]
+        };
+        
+        // ============================================
+        // RENDER FUNCTIONS - Chuyển data thành HTML
+        // ============================================
+        
+        function renderFeatures() {
+            const container = document.getElementById('featuresContainer');
+            container.innerHTML = DATA.features.map(feature => `
+                <article class="feature-card" data-id="${feature.id}">
+                    <div class="feature-icon">${feature.icon}</div>
+                    <h3>${feature.title}</h3>
+                    <p>${feature.description}</p>
+                </article>
+            `).join('');
+        }
+        
+        function renderCourses() {
+            const container = document.getElementById('coursesContainer');
+            container.innerHTML = DATA.courses.map(course => `
+                <article class="course-card" data-id="${course.id}">
+                    <div class="course-image">${course.icon}</div>
+                    <div class="course-content">
+                        <h3>${course.title}</h3>
+                        <p>${course.description}</p>
+                        <div class="course-meta">
+                            <span class="course-duration">⏱ ${course.duration}</span>
+                            <span class="course-price">${formatPrice(course.price)}</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+        
+        function renderTestimonials() {
+            const container = document.getElementById('testimonialsContainer');
+            container.innerHTML = DATA.testimonials.map(testimonial => `
+                <article class="testimonial-card" data-id="${testimonial.id}">
+                    <p class="testimonial-text">"${testimonial.content}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">${testimonial.avatar}</div>
+                        <div class="author-info">
+                            <h4>${testimonial.name}</h4>
+                            <p>${testimonial.occupation}</p>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+        
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        
+        function formatPrice(price) {
+            return (price / 1000000).toFixed(1) + 'tr';
+        }
+        
+        // ============================================
+        // MODAL & FORM HANDLING
+        // ============================================
+        
+        function openModal(e) {
+            e.preventDefault();
+            document.getElementById('registrationModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('registrationModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Reset form
+            document.getElementById('registrationForm').reset();
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('successMessage').classList.remove('active');
+        }
+        
+        async function handleSubmit(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                course: document.getElementById('course').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toLocaleString('vi-VN')
+            };
+            
+            // Disable button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang gửi...';
+            
+            try {
+                // Gửi data lên Google Sheets
+                await sendToGoogleSheets(formData);
+                
+                // Save to localStorage (backup)
+                saveRegistration(formData);
+                
+                // Show success message
+                document.getElementById('formContainer').style.display = 'none';
+                document.getElementById('successMessage').classList.add('active');
+                
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                alert('Có lỗi xảy ra. Vui lòng thử lại hoặc liên hệ: 0123 456 789');
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Gửi Đăng Ký';
+            }
+        }
+        
+        // ============================================
+        // GOOGLE SHEETS INTEGRATION
+        // ============================================
+        
+        async function sendToGoogleSheets(data) {
+            // BƯỚC 1: Thay YOUR_SCRIPT_URL bằng URL từ Google Apps Script
+            // Hướng dẫn setup ở dưới
+            const SCRIPT_URL = 'YOUR_SCRIPT_URL';
+            
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Quan trọng!
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            // Note: no-cors không trả về response, nhưng data vẫn được gửi
+            return true;
+        }
+        
+        // ============================================
+        // DATA PERSISTENCE (Temporary)
+        // ============================================
+        
+        function saveRegistration(data) {
+            const registrations = getRegistrations();
+            registrations.push(data);
+            localStorage.setItem('registrations', JSON.stringify(registrations));
+        }
+        
+        function getRegistrations() {
+            const data = localStorage.getItem('registrations');
+            return data ? JSON.parse(data) : [];
+        }
+        
+        // ============================================
+        // CHAT FUNCTIONS
+        // ============================================
+        
+        // Track chat clicks for analytics
+        document.querySelectorAll('.chat-bubble').forEach(bubble => {
+            bubble.addEventListener('click', function(e) {
+                const platform = this.classList.contains('messenger') ? 'Messenger' : 'Zalo';
+                
+                // Google Analytics event (nếu có)
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'chat_click', {
+                        'platform': platform,
+                        'page_location': window.location.href
+                    });
+                }
+                
+                console.log(`User clicked ${platform} chat`);
+            });
+        });
+        
+        // ============================================
+        // INITIALIZE
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFeatures();
+            renderCourses();
+            renderTestimonials();
+            
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                const modal = document.getElementById('registrationModal');
+                if (event.target === modal) {
+                    closeModal();
+                }
+            };
+        });
+        
+        // ============================================
+        // API SIMULATION (For future implementation)
+        // ============================================
+        
+        // Uncomment này khi có backend:
+        /*
+        const API = {
+            baseURL: 'https://api.codeacademy.vn',
+            
+            async getFeatures() {
+                const response = await fetch(`${this.baseURL}/features`);
+                return response.json();
+            },
+            
+            async getCourses() {
+                const response = await fetch(`${this.baseURL}/courses`);
+                return response.json();
+            },
+            
+            async getTestimonials() {
+                const response = await fetch(`${this.baseURL}/testimonials`);
+                return response.json();
+            },
+            
+            async submitRegistration(data) {
+                const response = await fetch(`${this.baseURL}/registrations`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                return response.json();
+            }
+        };
+        */
+    </script>
+</body>
+</html>
